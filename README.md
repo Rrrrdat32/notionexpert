@@ -1,20 +1,18 @@
 # Notion Expert
 
-A Notion-style workspace and template showcase for the **Ofaba.com** portfolio.
+A storefront for ready-made Notion templates. Visitors browse a filterable catalog, open a live preview of each template, read the databases and SOPs it includes, and request or buy it.
 
-- **Ofaba Projects** (`/`): an interactive database of Ofaba properties with Gallery, Table and Board views and Type / Status / Model filters.
-- **System Templates** (`/templates`, `/systems/[slug]`): Affiliate Catalog SOP, SiteStripe Link QA Checklist, Anti-Clone Design Matrix, Launch & Indexing Tracker.
-- **Property pages** (`/projects/[slug]`), plus `/disclosure`, `/privacy` and `/terms`.
+Built with Next.js (App Router), TypeScript, Tailwind CSS and Framer Motion.
 
-Built with Next.js 15 (App Router), TypeScript, Tailwind CSS and Framer Motion (motion respects `prefers-reduced-motion`).
-
-Portfolio data lives in `src/data/projects.ts`; templates in `src/data/systems.ts`.
+## Run it
 
 ```bash
 npm install
 npm run dev
 ```
 
-Deployment, environment variables and attaching a custom domain: see [DEPLOY.md](./DEPLOY.md).
+## Edit the catalog
 
-Independent showcase, not affiliated with Notion Labs, Inc.
+Everything for sale lives in `src/data/templates.ts`: templates, prices, bundles and FAQ. Set a template's `checkoutUrl` to your payment or duplicate link and its button changes from "Request access" to a real purchase link. Prices and bundle discounts are placeholders to adjust.
+
+Legal copy is in `src/data/legal.ts`; site name and contact settings are in `src/data/site.ts`.
