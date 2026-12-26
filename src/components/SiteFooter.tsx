@@ -5,7 +5,7 @@ import { site } from "@/data/site";
 export function SiteFooter() {
   const col = "text-[13.5px] text-ink-soft hover:text-ink";
   return (
-    <footer className="border-t border-line bg-white">
+    <footer className="mt-6 border-t-[1.5px] border-ink bg-white/85 backdrop-blur-[2px]">
       <div className="mx-auto grid max-w-[1240px] gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Image src="/logo.png" alt={site.name} width={557} height={240} className="h-12 w-auto" />
