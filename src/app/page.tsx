@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { FadeIn } from "@/components/FadeIn";
 import { BuyButton } from "@/components/BuyButton";
@@ -30,11 +31,11 @@ export default function Home() {
 
   return (
     <>
-      <section className="border-b border-line bg-[linear-gradient(180deg,#FFFFFF_0%,#FBFBFA_100%)]">
+      <section className="border-b border-line bg-[radial-gradient(rgba(14,14,14,0.07)_1px,transparent_1px)] [background-size:18px_18px]">
         <div className="mx-auto grid max-w-[1240px] items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:py-16">
           <FadeIn>
-            <p className="inline-flex items-center gap-2 rounded-full bg-accent-soft px-3 py-1 text-[13px] text-accent-ink">
-              <span aria-hidden="true">📦</span> {templates.length} Notion templates · {paid} paid · 1 free
+            <p className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-[13px] text-ink shadow-block">
+              <span aria-hidden="true">🎓</span> {templates.length} Notion templates · {paid} paid · 1 free
             </p>
             <h1 className="mt-4 text-[38px] font-bold leading-[1.1] tracking-[-0.02em] sm:text-[48px]">
               Notion templates that run your content, clients and launches.
@@ -198,7 +199,8 @@ export default function Home() {
       </section>
 
       <section className="mx-auto max-w-[1240px] px-4 py-14 sm:px-6">
-        <div className="rounded-[14px] bg-ink px-6 py-10 text-center text-white sm:px-12">
+        <div className="rounded-[18px] bg-ink px-6 py-12 text-center text-white sm:px-12">
+          <Image src="/logo-white.png" alt="" width={557} height={240} className="mx-auto mb-6 h-14 w-auto" />
           <h2 className="text-[26px] font-bold tracking-[-0.01em]">Start with the free weekly planner</h2>
           <p className="mx-auto mt-2 max-w-[520px] text-[15.5px] text-white/75">See how a Notion Expert template feels before you spend anything.</p>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
