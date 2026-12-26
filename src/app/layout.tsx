@@ -2,17 +2,18 @@ import type { Metadata, Viewport } from "next";
 import { Source_Serif_4 } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
+import { ScrollProgress } from "@/components/Motion";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { site } from "@/data/site";
 
 const serif = Source_Serif_4({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-serif", display: "swap" });
 
-const title = `${site.name} · Notion templates store`;
+const title = site.name + " · Notion templates store";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: title, template: `%s · ${site.name}` },
+  title: { default: title, template: "%s · " + site.name },
   description: site.description,
   applicationName: site.name,
   alternates: { canonical: "/" },
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FAF9F6",
+  themeColor: "#EAD7D3",
   width: "device-width",
   initialScale: 1,
 };
@@ -37,9 +38,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         >
           Skip to content
         </a>
-        <SiteHeader />
-        <main id="content">{children}</main>
-        <SiteFooter />
+        <ScrollProgress />
+        <div className="ne-frame">
+          <SiteHeader />
+          <main id="content">{children}</main>
+          <SiteFooter />
+        </div>
       </body>
     </html>
   );
