@@ -27,7 +27,7 @@ export function Includes({ t }: { t: Template }) {
 
 export function Thumb({ t }: { t: Template }) {
   return (
-    <div className="relative h-[132px] overflow-hidden" style={{ background: t.cover }} aria-hidden="true">
+    <div className="relative h-[132px] overflow-hidden border-b-[1.5px] border-ink" style={{ backgroundColor: "#F3F1EC", backgroundImage: "radial-gradient(rgba(14,14,14,0.1) 1px, transparent 1px)", backgroundSize: "14px 14px" }} aria-hidden="true">
       <div className="absolute inset-x-6 bottom-0 top-5 rounded-t-[8px] bg-white/90 p-3 shadow-block">
         <div className="flex items-center gap-2">
           <span className="text-[20px] leading-none">{t.icon}</span>
@@ -48,7 +48,7 @@ export function Thumb({ t }: { t: Template }) {
 
 export function TemplateCard({ t, onPreview }: { t: Template; onPreview: (t: Template) => void }) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-[10px] bg-white shadow-block transition-shadow hover:shadow-lift">
+    <article className="group flex h-full flex-col overflow-hidden rounded-[14px] bg-white shadow-block transition-[box-shadow,transform] duration-150 hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-lift">
       <Link href={`/templates/${t.slug}`} tabIndex={-1} aria-hidden="true">
         <Thumb t={t} />
       </Link>
