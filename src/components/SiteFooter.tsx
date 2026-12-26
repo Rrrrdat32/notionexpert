@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/data/site";
 
@@ -7,10 +8,7 @@ export function SiteFooter() {
     <footer className="border-t border-line bg-white">
       <div className="mx-auto grid max-w-[1240px] gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="grid h-7 w-7 place-items-center rounded-[7px] bg-ink text-[11px] font-bold text-white">NE</span>
-            <span className="text-[15.5px] font-semibold">{site.name}</span>
-          </div>
+          <Image src="/logo.png" alt={site.name} width={557} height={240} className="h-12 w-auto" />
           <p className="mt-3 max-w-[300px] text-[13.5px] leading-relaxed text-ink-soft">
             Ready-made Notion templates for publishers, freelancers and site builders.
           </p>
