@@ -78,7 +78,7 @@ export default function Home() {
             <h1 className="mt-6 text-[42px] font-bold leading-[1.06] tracking-[-0.03em] sm:text-[64px] lg:text-[76px]">
               Your work, organised by{" "}
               <Highlight>
-                Notion templates <span aria-hidden="true">✨</span>
+                Notion templates<span aria-hidden="true" className="hidden sm:inline"> ✨</span>
               </Highlight>{" "}
               that just work.
             </h1>
