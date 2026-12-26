@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Source_Serif_4 } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
-import { ScrollProgress } from "@/components/Motion";
+import { BackToTop, ScrollProgress } from "@/components/Motion";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { site } from "@/data/site";
@@ -44,6 +44,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <main id="content">{children}</main>
           <SiteFooter />
         </div>
+        <BackToTop />
       </body>
     </html>
   );
