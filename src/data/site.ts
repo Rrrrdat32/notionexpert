@@ -7,9 +7,12 @@ const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
  */
 export const site = {
   name: "Notion Expert",
+  tagline: "Notion templates that run your content, clients and launches.",
   description:
-    "A Notion-style workspace and template showcase for Ofaba.com portfolio projects: a filterable projects database plus the SOPs, checklists and trackers behind every property.",
+    "Notion Expert is a store of ready-made Notion templates for content publishers, freelancers and site builders. Preview every template, then duplicate it into your own workspace.",
   url: process.env.NEXT_PUBLIC_SITE_URL || (vercelHost ? `https://${vercelHost}` : "http://localhost:3000"),
   parent: { name: "Ofaba", url: "https://www.ofaba.com" },
+  /** Set a public support address here (or via env) and it appears on /contact. */
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || null,
   edited: "December 26, 2026",
 };
