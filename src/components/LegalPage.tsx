@@ -1,24 +1,18 @@
 import type { LegalDoc } from "@/data/legal";
 import { site } from "@/data/site";
-import { BlockRenderer, Container, PageHeader, PropertyList, PropertyRow } from "./blocks";
-import { Pill } from "./Pill";
+import { BlockRenderer, Container } from "./blocks";
 
 export function LegalPage({ doc }: { doc: LegalDoc }) {
   return (
-    <>
-      <PageHeader icon={doc.icon} title={doc.title} description={doc.description} cover={doc.cover}>
-        <PropertyList>
-          <PropertyRow icon="◉" label="Type">
-            <Pill tone="gray">SOP Doc</Pill>
-          </PropertyRow>
-          <PropertyRow icon="◷" label="Last edited">
-            {site.edited}
-          </PropertyRow>
-        </PropertyList>
-      </PageHeader>
-      <Container className="pb-24 pt-4">
-        <BlockRenderer blocks={doc.blocks} />
-      </Container>
-    </>
+    <Container className="pb-24 pt-12">
+      <div className="text-[44px] leading-none" aria-hidden="true">
+        {doc.icon}
+      </div>
+      <h1 className="mt-3 text-[34px] font-bold leading-tight tracking-[-0.015em]">{doc.title}</h1>
+      <p className="mt-2 max-w-[640px] text-[16px] text-ink-soft">{doc.description}</p>
+      <p className="mt-1 text-[13px] text-ink-muted">Last edited {site.edited}</p>
+      <hr className="my-6 border-line" />
+      <BlockRenderer blocks={doc.blocks} />
+    </Container>
   );
 }
