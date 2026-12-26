@@ -1,6 +1,6 @@
 "use client";
 
-import { animate, motion, useInView, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { AnimatePresence, animate, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
@@ -173,5 +173,40 @@ export function Marquee({ items }: { items: ReactNode[] }) {
         ))}
       </div>
     </div>
+  );
+}
+
+/** Round button that appears after scrolling and takes you back to the top. */
+export function BackToTop() {
+  const reduce = useReducedMotion();
+  const { scrollY, scrollYProgress } = useScroll();
+  const ring = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 });
+  const [show, setShow] = useState(false);
+  useMotionValueEvent(scrollY, "change", (y) => setShow(y > 600));
+  return (
+    <AnimatePresence>
+      {show && (
+        <motion.button
+          type="button"
+          aria-label="Back to top"
+          onClick={() => window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" })}
+          initial={reduce ? false : { opacity: 0, y: 24, scale: 0.8 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={reduce ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.8 }}
+          whileHover={reduce ? undefined : { y: -4 }}
+          whileTap={reduce ? undefined : { scale: 0.92 }}
+          transition={{ duration: reduce ? 0 : 0.3, ease }}
+          className="group fixed bottom-5 right-5 z-[70] flex h-14 w-14 items-center justify-center rounded-full bg-ink text-white shadow-[4px_4px_0_0_#F2A7BB] sm:bottom-8 sm:right-8"
+        >
+          <svg viewBox="0 0 56 56" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden="true">
+            <circle cx="28" cy="28" r="25" fill="none" stroke="rgba(255,255,255,0.18)" strokeWidth="2.5" />
+            <motion.circle cx="28" cy="28" r="25" fill="none" stroke="#F8C8D4" strokeWidth="2.5" strokeLinecap="round" style={{ pathLength: ring }} />
+          </svg>
+          <svg viewBox="0 0 24 24" className="relative h-5 w-5 transition-transform duration-300 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 19V5M5 12l7-7 7 7" />
+          </svg>
+        </motion.button>
+      )}
+    </AnimatePresence>
   );
 }
