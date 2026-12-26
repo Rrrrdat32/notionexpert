@@ -14,6 +14,7 @@ import {
 } from "@/data/templates";
 import { BuyButton } from "./BuyButton";
 import { IconClose } from "./Icons";
+import { Stagger, StaggerItem } from "./Motion";
 import { Pill } from "./Pill";
 import { TemplatePreview } from "./TemplatePreview";
 
@@ -27,8 +28,8 @@ export function Includes({ t }: { t: Template }) {
 
 export function Thumb({ t }: { t: Template }) {
   return (
-    <div className="relative h-[132px] overflow-hidden border-b-[1.5px] border-ink" style={{ backgroundColor: "#F3F1EC", backgroundImage: "radial-gradient(rgba(14,14,14,0.1) 1px, transparent 1px)", backgroundSize: "14px 14px" }} aria-hidden="true">
-      <div className="absolute inset-x-6 bottom-0 top-5 rounded-t-[8px] bg-white/90 p-3 shadow-block">
+    <div className="relative h-[140px] overflow-hidden border-b-[1.5px] border-ink" style={{ backgroundColor: "#F6E3E7", backgroundImage: "radial-gradient(rgba(14,14,14,0.1) 1px, transparent 1px)", backgroundSize: "14px 14px" }} aria-hidden="true">
+      <div className="absolute inset-x-6 bottom-0 top-5 rounded-t-[12px] bg-white/95 p-3 shadow-block transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:rotate-[-1deg]">
         <div className="flex items-center gap-2">
           <span className="text-[20px] leading-none">{t.icon}</span>
           <span className="h-2 w-24 rounded bg-[rgba(55,53,47,0.18)]" />
@@ -48,7 +49,7 @@ export function Thumb({ t }: { t: Template }) {
 
 export function TemplateCard({ t, onPreview }: { t: Template; onPreview: (t: Template) => void }) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-[14px] bg-white shadow-block transition-[box-shadow,transform] duration-150 hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-lift">
+    <article className="group flex h-full flex-col overflow-hidden rounded-[20px] bg-white shadow-block transition-[box-shadow,transform] duration-200 hover:-translate-x-[2px] hover:-translate-y-1 hover:shadow-lift">
       <Link href={`/templates/${t.slug}`} tabIndex={-1} aria-hidden="true">
         <Thumb t={t} />
       </Link>
@@ -71,7 +72,7 @@ export function TemplateCard({ t, onPreview }: { t: Template; onPreview: (t: Tem
           <button
             type="button"
             onClick={() => onPreview(t)}
-            className="rounded-md px-3 py-[7px] text-[13.5px] font-medium text-ink shadow-[0_0_0_1px_rgba(55,53,47,0.16)] hover:bg-hover"
+            className="rounded-full px-3.5 py-[7px] text-[13.5px] font-medium text-ink shadow-[0_0_0_1.5px_#0E0E0E] transition-colors hover:bg-[#F6E3E7]"
           >
             Live preview
           </button>
@@ -98,13 +99,13 @@ export function TemplateGrid({ templates, cols = "sm:grid-cols-2 xl:grid-cols-3"
 
   return (
     <>
-      <ul className={`grid gap-4 ${cols}`}>
+      <Stagger className={`grid gap-5 ${cols}`}>
         {templates.map((t) => (
-          <li key={t.slug}>
+          <StaggerItem key={t.slug}>
             <TemplateCard t={t} onPreview={setOpen} />
-          </li>
+          </StaggerItem>
         ))}
-      </ul>
+      </Stagger>
 
       <AnimatePresence>
         {open && (
