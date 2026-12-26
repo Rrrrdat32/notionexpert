@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -47,10 +48,9 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-canvas/90 backdrop-blur supports-[backdrop-filter]:bg-canvas/75">
-      <div className="mx-auto flex h-14 max-w-[1240px] items-center gap-2 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-[1240px] items-center gap-2 px-4 sm:px-6">
         <Link href="/" className="flex items-center gap-2 rounded-md py-1 pr-2" aria-label={`${site.name} home`}>
-          <span className="grid h-7 w-7 place-items-center rounded-[7px] bg-ink text-[11px] font-bold tracking-wide text-white">NE</span>
-          <span className="text-[15.5px] font-semibold tracking-[-0.01em]">{site.name}</span>
+          <Image src="/logo.png" alt="" width={557} height={240} priority className="h-10 w-auto" />
         </Link>
 
         <nav aria-label="Main" className="ml-3 hidden items-center gap-0.5 lg:flex">
