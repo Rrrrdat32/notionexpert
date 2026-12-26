@@ -75,7 +75,7 @@ export default function Home() {
             </p>
           </Reveal>
           <Reveal delay={0.1}>
-            <h1 className="mt-6 text-[42px] font-bold leading-[1.06] tracking-[-0.03em] sm:text-[64px] lg:text-[76px]">
+            <h1 className="mt-6 text-[36px] font-bold leading-[1.08] tracking-[-0.03em] min-[400px]:text-[42px] sm:text-[64px] lg:text-[76px]">
               Your work, organised by{" "}
               <Highlight>
                 Notion templates<span aria-hidden="true" className="hidden sm:inline"> ✨</span>
