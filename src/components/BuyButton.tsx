@@ -23,7 +23,7 @@ export function BuyButton({
 }) {
   const size = large ? "px-5 py-3 text-[15.5px]" : "px-3.5 py-2 text-[14px]";
   const color = tone === "dark" ? "bg-ink text-white hover:bg-[#2B2A26]" : "bg-white text-ink shadow-block hover:shadow-lift";
-  const cls = `inline-flex items-center justify-center rounded-md font-medium transition-colors ${size} ${color}`;
+  const cls = `inline-flex items-center justify-center rounded-full font-medium transition-all hover:-translate-y-0.5 ${size} ${color}`;
   const free = price === 0;
   const text = label ?? (free ? "Get it free" : `Buy for ${priceLabel({ price })}`);
 
