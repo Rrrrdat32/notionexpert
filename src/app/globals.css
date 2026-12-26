@@ -8,8 +8,8 @@
 
 html,
 body {
-  background: #fbfbfa;
-  color: #37352f;
+  background: #faf9f6;
+  color: #0e0e0e;
 }
 
 body {
@@ -18,8 +18,23 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Headings use the serif from the logo's wordmark. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+  letter-spacing: -0.01em;
+}
+
+/* Links coloured "accent" are ink now, so they carry an underline instead. */
+a.text-accent {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
 ::selection {
-  background: rgba(47, 107, 216, 0.18);
+  background: rgba(14, 14, 14, 0.14);
 }
 
 a:focus-visible,
@@ -27,14 +42,14 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 label:focus-within:has(select:focus-visible) {
-  outline: 2px solid rgba(47, 107, 216, 0.55);
+  outline: 2px solid #0e0e0e;
   outline-offset: 2px;
   border-radius: 4px;
 }
 
 .ne-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgba(55, 53, 47, 0.18) transparent;
+  scrollbar-color: rgba(14, 14, 14, 0.2) transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {
