@@ -77,7 +77,7 @@ export function Catalog() {
           <IconChevronsLeft className={`transition-transform ${panel ? "" : "rotate-180"}`} />
           Filters{active > 0 && <span className="rounded-full bg-ink px-1.5 text-[11px] text-white">{active}</span>}
         </button>
-        <label className="flex min-w-[180px] flex-1 items-center gap-2 rounded-md bg-white px-2.5 py-1.5 text-[14px] shadow-[0_0_0_1px_rgba(55,53,47,0.16)] focus-within:shadow-[0_0_0_2px_rgba(47,107,216,0.4)] sm:max-w-[360px]">
+        <label className="flex min-w-[180px] flex-1 items-center gap-2 rounded-md bg-white px-2.5 py-1.5 text-[14px] shadow-[0_0_0_1px_rgba(55,53,47,0.16)] focus-within:shadow-[0_0_0_2px_rgba(14,14,14,0.55)] sm:max-w-[360px]">
           <IconSearch className="shrink-0 text-ink-muted" />
           <input
             value={q}
@@ -116,7 +116,7 @@ export function Catalog() {
                         key={o}
                         className={`flex cursor-pointer items-center gap-2 rounded px-1 py-[3px] text-[14px] hover:bg-hover ${n === 0 && !on ? "text-ink-faint" : ""}`}
                       >
-                        <input type="checkbox" checked={on} onChange={() => toggle(g.key, o)} className="h-3.5 w-3.5 accent-[#2F6BD8]" />
+                        <input type="checkbox" checked={on} onChange={() => toggle(g.key, o)} className="h-3.5 w-3.5 accent-[#0E0E0E]" />
                         <span className="flex-1">{o}</span>
                         <span className="text-[12px] text-ink-muted">{n}</span>
                       </label>
