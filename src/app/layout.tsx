@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Source_Serif_4 } from "next/font/google";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import "./globals.css";
 import { BackToTop, ScrollProgress } from "@/components/Motion";
@@ -40,6 +41,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         <ScrollProgress />
         <div className="ne-frame">
+          <div role="region" aria-label="Sale notice" className="border-b-[1.5px] border-ink bg-[linear-gradient(90deg,#F8C8D4_0%,#E6D3F2_50%,#C7DCFF_100%)] px-4 py-2 text-center text-[13.5px] font-medium text-ink">
+            <span aria-hidden="true">🏷️</span> This domain &amp; project is for sale.{" "}
+            <Link href="/contact" className="ml-1 inline-flex items-center gap-1 rounded-full bg-ink px-3 py-0.5 text-[12.5px] font-semibold text-white transition-transform hover:-translate-y-px">
+              Contact us →
+            </Link>
+          </div>
           <SiteHeader />
           <main id="content">{children}</main>
           <SiteFooter />
