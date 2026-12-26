@@ -6,9 +6,10 @@
   color-scheme: light;
 }
 
+/* Dusty pink backdrop, with the site sitting on a sheet of grid paper. */
 html,
 body {
-  background: #faf9f6;
+  background: #ead7d3;
   color: #0e0e0e;
 }
 
@@ -16,6 +17,24 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  padding: 10px;
+}
+
+@media (min-width: 768px) {
+  body {
+    padding: 16px;
+  }
+}
+
+.ne-frame {
+  position: relative;
+  min-height: calc(100vh - 32px);
+  overflow: clip;
+  border-radius: 28px;
+  background-color: #fdfcfa;
+  background-image: linear-gradient(rgba(14, 14, 14, 0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(14, 14, 14, 0.055) 1px, transparent 1px);
+  background-size: 32px 32px;
+  box-shadow: 0 0 0 1.5px rgba(14, 14, 14, 0.1), 0 30px 80px -40px rgba(80, 40, 40, 0.35);
 }
 
 /* Headings use the serif from the logo's wordmark. */
@@ -34,7 +53,7 @@ a.text-accent {
 }
 
 ::selection {
-  background: rgba(14, 14, 14, 0.14);
+  background: #f8c8d4;
 }
 
 a:focus-visible,
@@ -50,6 +69,43 @@ label:focus-within:has(select:focus-visible) {
 .ne-scroll {
   scrollbar-width: thin;
   scrollbar-color: rgba(14, 14, 14, 0.2) transparent;
+}
+
+/* Ticker */
+.ne-marquee-track {
+  animation: ne-marquee 38s linear infinite;
+}
+.ne-marquee:hover .ne-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes ne-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Little sparkles that twinkle around the doodles */
+.ne-twinkle {
+  animation: ne-twinkle 2.8s ease-in-out infinite;
+}
+@keyframes ne-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.8) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1) rotate(20deg);
+  }
+}
+
+/* Buttons wiggle their arrow on hover */
+.ne-cta .ne-cta-arrow {
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ne-cta:hover .ne-cta-arrow {
+  transform: translateX(4px);
 }
 
 @media (prefers-reduced-motion: reduce) {
