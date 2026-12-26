@@ -1,24 +1,28 @@
 import type { Config } from "tailwindcss";
 
+// Brand: the Notion Expert logo is solid ink on paper with a serif wordmark,
+// so the palette is monochrome and outlines do the work colour would.
+const ink = "#0E0E0E";
+
 const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        canvas: "#FBFBFA",
-        sidebar: "#F7F7F5",
+        canvas: "#FAF9F6",
+        sidebar: "#F3F1EC",
         ink: {
-          DEFAULT: "#37352F",
-          soft: "#5F5E5B",
-          muted: "#91918E",
-          faint: "#C7C6C3",
+          DEFAULT: ink,
+          soft: "#45433E",
+          muted: "#7D7A73",
+          faint: "#C9C6BE",
         },
-        line: "rgba(55, 53, 47, 0.09)",
-        hover: "rgba(55, 53, 47, 0.06)",
+        line: "rgba(14, 14, 14, 0.12)",
+        hover: "rgba(14, 14, 14, 0.05)",
         accent: {
-          DEFAULT: "#2F6BD8",
-          soft: "#EAF1FC",
-          ink: "#1F4FA8",
+          DEFAULT: ink,
+          soft: "#F0EEE8",
+          ink: ink,
         },
       },
       fontFamily: {
@@ -34,12 +38,13 @@ const config: Config = {
           "sans-serif",
           '"Segoe UI Emoji"',
         ],
+        serif: ["var(--font-serif)", "Georgia", '"Times New Roman"', "serif"],
         mono: ['"SFMono-Regular"', "Menlo", "Consolas", '"Liberation Mono"', "Courier", "monospace"],
       },
       boxShadow: {
-        block: "0 0 0 1px rgba(15, 15, 15, 0.06), 0 2px 4px rgba(15, 15, 15, 0.04)",
-        lift: "0 0 0 1px rgba(15, 15, 15, 0.06), 0 4px 12px rgba(15, 15, 15, 0.08)",
-        pop: "0 0 0 1px rgba(15, 15, 15, 0.05), 0 3px 6px rgba(15, 15, 15, 0.1), 0 9px 24px rgba(15, 15, 15, 0.18)",
+        block: `0 0 0 1.5px ${ink}`,
+        lift: `0 0 0 1.5px ${ink}, 4px 4px 0 0 ${ink}`,
+        pop: `0 0 0 1.5px ${ink}, 6px 6px 0 0 ${ink}`,
       },
     },
   },
