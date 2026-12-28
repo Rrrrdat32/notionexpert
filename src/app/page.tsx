@@ -1,36 +1,17 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { BuyButton } from "@/components/BuyButton";
+import { CollectionGrid } from "@/components/CollectionGrid";
+import { Faq } from "@/components/Faq";
 import { Arrow, CountUp, Doodle, FloatPill, Highlight, Marquee, Reveal, Stagger, StaggerItem } from "@/components/Motion";
-import { Pill } from "@/components/Pill";
-import { TemplateGrid } from "@/components/TemplateGrid";
-import { TemplatePreview } from "@/components/TemplatePreview";
-import {
-  bundlePricing,
-  bundles,
-  categories,
-  categoryTone,
-  countDatabases,
-  countSops,
-  faqs,
-  getTemplate,
-  priceLabel,
-  templates,
-} from "@/data/templates";
+import { SoonCta } from "@/components/SoonCta";
+import { collections, launch, launchFaqs } from "@/data/launch";
+import { site } from "@/data/site";
+import { JsonLd, faqSchema } from "@/lib/schema";
 
-const categoryIcon: Record<(typeof categories)[number], string> = {
-  "Content & SEO": "✍️",
-  "Business & Clients": "🤝",
-  "Web Projects": "🚀",
-  Productivity: "🎯",
-  Finance: "💰",
-};
-
-const steps = [
-  { n: "01", icon: "👀", title: "Click through the live preview", body: "Open every database, view and SOP page before you pay. What you see is what you get." },
-  { n: "02", icon: "📥", title: "Duplicate it into your Notion", body: "One click copies the whole workspace into your own account. Free plan works too." },
-  { n: "03", icon: "⚡", title: "Run your week from it", body: "Fill in your own content, clients or launches. The views and formulas are already set up." },
+const perks = [
+  { n: "01", icon: "👀", title: "A live preview of every template", body: "Click through every database, view and SOP page before you pay. What you see is what you get." },
+  { n: "02", icon: "📥", title: "One click into your own Notion", body: "Duplicate the whole workspace into your account. The free Notion plan will work too." },
+  { n: "03", icon: "💸", title: "One-time price, no subscription", body: "Pay once and keep your copy. At least one template will be free to try first." },
 ];
 
 function Sparkle({ className = "", delay = "0s" }: { className?: string; delay?: string }) {
@@ -51,14 +32,44 @@ function SectionTitle({ kicker, title, sub }: { kicker: string; title: ReactNode
   );
 }
 
-export default function Home() {
-  const featured = templates.filter((t) => t.featured);
-  const heroTemplate = getTemplate("content-calendar-seo-planner") ?? templates[0];
-  const totalDbs = templates.reduce((a, t) => a + countDatabases(t), 0);
-  const totalSops = templates.reduce((a, t) => a + countSops(t), 0);
+function SoonCard() {
+  return (
+    <div className="rounded-[22px] bg-white p-2 shadow-pop sm:p-3">
+      <div className="mb-2 flex items-center gap-1.5 px-2 pt-1">
+        <span className="h-3 w-3 rounded-full bg-[#F2A7BB]" />
+        <span className="h-3 w-3 rounded-full bg-[#F5D98B]" />
+        <span className="h-3 w-3 rounded-full bg-[#A8D8B9]" />
+        <span className="ml-3 truncate text-[12.5px] text-ink-muted">🎓 notionexpert.com · launching soon</span>
+      </div>
+      <div className="grid gap-3 rounded-[16px] bg-canvas p-4 sm:grid-cols-[200px_1fr] sm:p-6">
+        <div className="hidden space-y-2 sm:block" aria-hidden="true">
+          {collections.slice(0, 6).map((c) => (
+            <div key={c.slug} className="flex items-center gap-2 rounded-md bg-white px-2.5 py-1.5 text-[13px] text-ink-soft shadow-block">
+              <span>{c.icon}</span> {c.name}
+            </div>
+          ))}
+        </div>
+        <div className="flex flex-col items-center justify-center rounded-[14px] border-[1.5px] border-dashed border-ink/30 bg-white px-6 py-10 text-center">
+          <span className="text-[44px]" aria-hidden="true">🚧</span>
+          <p className="mt-3 font-serif text-[28px] font-bold leading-tight sm:text-[34px]">Templates are coming soon</p>
+          <p className="mt-2 max-w-[380px] text-[14.5px] leading-relaxed text-ink-soft">
+            We are putting the finishing touches on the first collections. Each one will open here with a live preview.
+          </p>
+          <div className="mt-5 h-2.5 w-full max-w-[320px] overflow-hidden rounded-full bg-[#F6E3E7]">
+            <div className="h-full w-[78%] rounded-full bg-[linear-gradient(90deg,#F2A7BB,#C9A8F0,#9CC2FF)]" />
+          </div>
+          <p className="mt-2 text-[12.5px] text-ink-muted">Building the store · almost there</p>
+        </div>
+      </div>
+    </div>
+  );
+}
 
+export default function Home() {
   return (
     <>
+      <JsonLd data={faqSchema(launchFaqs, site.url + "/")} />
+
       {/* HERO */}
       <section className="relative px-4 pb-10 pt-14 sm:px-6 sm:pt-20">
         <Sparkle className="left-[8%] top-[18%]" />
@@ -71,30 +82,29 @@ export default function Home() {
         <div className="relative mx-auto max-w-[860px] text-center">
           <Reveal>
             <p className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[13.5px] text-ink shadow-block">
-              <span aria-hidden="true">🎓</span> Built by a Notion expert · {templates.length} ready-made templates
+              <span className="h-2 w-2 animate-pulse rounded-full bg-[#E5484D]" aria-hidden="true" /> {launch.status} · built by a Notion expert
             </p>
           </Reveal>
           <Reveal delay={0.1}>
             <h1 className="mt-6 text-[36px] font-bold leading-[1.08] tracking-[-0.03em] min-[400px]:text-[42px] sm:text-[64px] lg:text-[76px]">
-              Your work, organised by{" "}
+              Notion templates are{" "}
               <Highlight>
-                Notion templates<span aria-hidden="true" className="hidden sm:inline"> ✨</span>
-              </Highlight>{" "}
-              that just work.
+                coming soon<span aria-hidden="true" className="hidden sm:inline"> ✨</span>
+              </Highlight>
             </h1>
           </Reveal>
           <Reveal delay={0.2}>
-            <p className="mx-auto mt-6 max-w-[600px] text-[17.5px] leading-relaxed text-ink-soft sm:text-[19px]">
-              Content calendars, client CRMs, launch trackers and planners. Click through a live preview of every template, then duplicate it into your own Notion.
+            <p className="mx-auto mt-6 max-w-[620px] text-[17.5px] leading-relaxed text-ink-soft sm:text-[19px]">
+              Content calendars, SEO planners, client portals, launch trackers and planners, each with a live preview and a one-click duplicate into your own Notion. The store opens soon.
             </p>
           </Reveal>
           <Reveal delay={0.3}>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <Link href="/templates" className="ne-cta inline-flex items-center gap-2 rounded-full bg-ink px-7 py-3.5 text-[16px] font-medium text-white shadow-[4px_4px_0_0_#F2A7BB] transition-transform hover:-translate-y-0.5">
-                Browse templates <span className="ne-cta-arrow" aria-hidden="true">→</span>
-              </Link>
-              <Link href="/templates/weekly-planner-goals" className="inline-flex rounded-full bg-white px-7 py-3.5 text-[16px] font-medium shadow-block transition-transform hover:-translate-y-0.5">
-                Try the free one
+              <a href={launch.contactUrl} target="_blank" rel="noopener noreferrer" className="ne-cta inline-flex items-center gap-2 rounded-full bg-ink px-7 py-3.5 text-[16px] font-medium text-white shadow-[4px_4px_0_0_#F2A7BB] transition-transform hover:-translate-y-0.5">
+                Get notified at launch <span className="ne-cta-arrow" aria-hidden="true">→</span>
+              </a>
+              <Link href="/#collections" className="inline-flex rounded-full bg-white px-7 py-3.5 text-[16px] font-medium shadow-block transition-transform hover:-translate-y-0.5">
+                See what is coming
               </Link>
             </div>
           </Reveal>
@@ -102,7 +112,7 @@ export default function Home() {
 
         <div className="relative mx-auto mt-16 max-w-[980px]">
           <FloatPill className="-left-2 -top-8 hidden sm:block lg:-left-16" delay={0.9} rotate={-6}>
-            👀 Live preview, try it
+            🚀 Launching soon
           </FloatPill>
           <Arrow dir="down" className="absolute -left-1 top-0 hidden h-16 w-20 sm:block lg:-left-10" delay={1.1} />
           <FloatPill className="-right-2 -top-10 hidden sm:block lg:-right-14" delay={1.2} rotate={5}>
@@ -112,40 +122,47 @@ export default function Home() {
             📥 Duplicate in 1 click
           </FloatPill>
           <Reveal delay={0.4} y={40}>
-            <div className="rounded-[22px] bg-white p-2 shadow-pop sm:p-3">
-              <div className="mb-2 flex items-center gap-1.5 px-2 pt-1">
-                <span className="h-3 w-3 rounded-full bg-[#F2A7BB]" />
-                <span className="h-3 w-3 rounded-full bg-[#F5D98B]" />
-                <span className="h-3 w-3 rounded-full bg-[#A8D8B9]" />
-                <span className="ml-3 truncate text-[12.5px] text-ink-muted">{heroTemplate.icon} {heroTemplate.title}</span>
-              </div>
-              <TemplatePreview t={heroTemplate} compact />
-            </div>
+            <SoonCard />
           </Reveal>
         </div>
       </section>
 
       {/* TICKER */}
-      <section aria-label="Templates in the store" className="border-y-[1.5px] border-ink bg-[#F6E3E7]/70">
-        <Marquee items={templates.map((t) => (
+      <section aria-label="Template collections coming soon" className="border-y-[1.5px] border-ink bg-[#F6E3E7]/70">
+        <Marquee items={collections.map((c) => (
           <>
-            <span aria-hidden="true">{t.icon}</span> {t.title}
+            <span aria-hidden="true">{c.icon}</span> {c.name} · coming soon
           </>
         ))} />
       </section>
 
-      {/* HOW IT WORKS */}
-      <section className="relative mx-auto max-w-[1160px] px-4 py-20 sm:px-6">
+      {/* COLLECTIONS */}
+      <section id="collections" className="relative mx-auto max-w-[1160px] scroll-mt-24 px-4 py-20 sm:px-6">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <SectionTitle kicker="🧩 Collections" title={<>What is <Highlight>coming soon</Highlight></>} sub="The first templates are grouped by the job they do. Open a collection to see what it will include." />
+          <Reveal delay={0.2}>
+            <Link href="/notion-templates" className="ne-cta inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[14.5px] font-medium shadow-block transition-transform hover:-translate-y-0.5">
+              All collections <span className="ne-cta-arrow" aria-hidden="true">→</span>
+            </Link>
+          </Reveal>
+        </div>
+        <div className="mt-10">
+          <CollectionGrid />
+        </div>
+      </section>
+
+      {/* WHAT YOU WILL GET */}
+      <section id="launch" className="relative mx-auto max-w-[1160px] scroll-mt-24 px-4 py-16 sm:px-6">
         <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
           <div>
-            <SectionTitle kicker="How it works" title={<>From preview to <Highlight>running system</Highlight> in minutes</>} />
+            <SectionTitle kicker="At launch" title={<>Every template will <Highlight>just work</Highlight></>} />
             <Stagger className="mt-8 space-y-4">
-              {steps.map((s) => (
+              {perks.map((s) => (
                 <StaggerItem key={s.n}>
                   <div className="group flex gap-4 rounded-[18px] bg-white p-5 shadow-block transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-lift">
                     <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F6E3E7] text-[22px] transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" aria-hidden="true">{s.icon}</span>
                     <div>
-                      <p className="text-[12px] font-semibold tracking-[0.1em] text-ink-muted">STEP {s.n}</p>
+                      <p className="text-[12px] font-semibold tracking-[0.1em] text-ink-muted">PROMISE {s.n}</p>
                       <h3 className="text-[19px] font-semibold">{s.title}</h3>
                       <p className="mt-1 text-[14.5px] leading-relaxed text-ink-soft">{s.body}</p>
                     </div>
@@ -160,9 +177,9 @@ export default function Home() {
             <Reveal delay={0.3}>
               <dl className="mt-6 grid grid-cols-3 gap-3 text-center">
                 {[
-                  { n: templates.length, l: "templates" },
-                  { n: totalDbs, l: "databases" },
-                  { n: totalSops, l: "SOP pages" },
+                  { n: collections.length, l: "collections" },
+                  { n: 1, l: "free starter" },
+                  { n: 0, l: "subscriptions" },
                 ].map((x) => (
                   <div key={x.l} className="rounded-[16px] bg-white px-2 py-4 shadow-block">
                     <dt className="sr-only">{x.l}</dt>
@@ -176,107 +193,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FEATURED */}
-      <section id="featured" className="relative mx-auto max-w-[1160px] scroll-mt-24 px-4 py-16 sm:px-6">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <SectionTitle kicker="⭐ Featured" title={<>The <Highlight>most loved</Highlight> templates</>} sub="The most used starting points. Open a live preview on any card." />
-          <Reveal delay={0.2}>
-            <Link href="/templates" className="ne-cta inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[14.5px] font-medium shadow-block hover:-translate-y-0.5 transition-transform">
-              View all {templates.length} templates <span className="ne-cta-arrow" aria-hidden="true">→</span>
-            </Link>
-          </Reveal>
-        </div>
-        <div className="mt-10">
-          <TemplateGrid templates={featured} cols="sm:grid-cols-2 lg:grid-cols-3" />
-        </div>
-      </section>
-
-      {/* CATEGORIES */}
-      <section id="categories" className="relative scroll-mt-24 px-4 py-16 sm:px-6">
-        <div className="mx-auto max-w-[1160px] rounded-[28px] bg-white/80 p-6 shadow-block backdrop-blur-[2px] sm:p-10">
-          <div className="grid items-center gap-8 md:grid-cols-[1fr_300px]">
-            <SectionTitle kicker="Categories" title={<>Pick what you want to <Highlight>organise</Highlight></>} sub="Every template is filed under one job. Jump straight to yours." />
-            <Doodle src="/illustrations/reader.png" w={647} h={517} className="mx-auto hidden w-[260px] md:block" />
-          </div>
-          <Stagger className="mt-10 space-y-6">
-            {categories.map((c) => {
-              const list = templates.filter((t) => t.category === c);
-              return (
-                <StaggerItem key={c} className="grid gap-3 md:grid-cols-[220px_1fr] md:items-start">
-                  <div>
-                    <p className="text-[26px]" aria-hidden="true">{categoryIcon[c]}</p>
-                    <h3 className="text-[19px] font-semibold">{c}</h3>
-                    <p className="text-[13px] text-ink-muted">{list.length} {list.length === 1 ? "template" : "templates"}</p>
-                    <Link href={"/templates?category=" + encodeURIComponent(c)} className="mt-1 inline-block text-[13.5px] text-accent hover:underline">
-                      Filter this category →
-                    </Link>
-                  </div>
-                  <ul className="flex gap-3 overflow-x-auto px-1 pb-3 pt-1">
-                    {list.map((t) => (
-                      <li key={t.slug} className="w-[260px] shrink-0">
-                        <Link href={"/templates/" + t.slug} className="group block h-full rounded-[16px] bg-canvas p-4 shadow-block transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-lift">
-                          <div className="flex items-center gap-2">
-                            <span className="inline-block text-[22px] transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-125" aria-hidden="true">{t.icon}</span>
-                            <span className="ml-auto rounded-full bg-white px-2.5 py-0.5 text-[13.5px] font-semibold shadow-block">{priceLabel(t)}</span>
-                          </div>
-                          <p className="mt-2 text-[15px] font-medium leading-snug">{t.title}</p>
-                          <div className="mt-2"><Pill tone={categoryTone[t.category]}>{t.useCase}</Pill></div>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </StaggerItem>
-              );
-            })}
-          </Stagger>
-        </div>
-      </section>
-
-      {/* BUNDLES */}
-      <section id="bundles" className="relative mx-auto max-w-[1160px] scroll-mt-24 px-4 py-16 sm:px-6">
-        <div className="grid items-center gap-8 md:grid-cols-[1fr_380px]">
-          <SectionTitle kicker="🎁 Bundle deals" title={<>Bundle up and <Highlight>pay less</Highlight></>} sub="Buy templates together and pay less than the separate prices." />
-          <div className="relative">
-            <Doodle src="/illustrations/bundles.png" w={900} h={630} className="mx-auto w-full max-w-[380px]" />
-            <FloatPill className="-top-2 left-0" delay={0.6} rotate={-5}>Save up to {Math.round(Math.max(...bundles.map((b) => b.discount)) * 100)}%</FloatPill>
-          </div>
-        </div>
-        <Stagger className="mt-10 grid gap-5 md:grid-cols-3">
-          {bundles.map((b, i) => {
-            const p = bundlePricing(b);
-            const best = i === bundles.length - 1;
-            return (
-              <StaggerItem key={b.slug}>
-                <div className={"relative flex h-full flex-col rounded-[22px] p-6 transition-[transform,box-shadow] duration-200 hover:-translate-y-1.5 " + (best ? "bg-ink text-white shadow-[6px_6px_0_0_#F2A7BB]" : "bg-white shadow-block hover:shadow-lift")}>
-                  {best && <span className="absolute -top-3 right-5 rounded-full bg-[#F8C8D4] px-3 py-1 text-[12px] font-semibold text-ink shadow-block">Best value</span>}
-                  <span className="text-[30px]" aria-hidden="true">{b.icon}</span>
-                  <h3 className="mt-2 text-[22px] font-bold">{b.name}</h3>
-                  <p className={"mt-1 text-[14px] " + (best ? "text-white/75" : "text-ink-soft")}>{b.pitch}</p>
-                  <div className="mt-4 flex items-baseline gap-2">
-                    <span className="font-serif text-[40px] font-bold leading-none">{"$"}<CountUp to={p.price} /></span>
-                    <span className={"text-[14px] line-through " + (best ? "text-white/50" : "text-ink-muted")}>{"$" + p.total}</span>
-                    <span className="ml-auto rounded-full bg-[#DDF0E2] px-2.5 py-0.5 text-[12.5px] font-semibold text-[#1C6B43]">-{Math.round(b.discount * 100)}%</span>
-                  </div>
-                  <p className={"mt-2 text-[13px] " + (best ? "text-white/70" : "text-ink-muted")}>
-                    {p.items.length} templates · {p.databases} databases · {p.sops} SOPs · best for {b.bestFor.toLowerCase()}
-                  </p>
-                  <ul className={"mt-4 space-y-1.5 text-[14px] " + (best ? "text-white/90" : "text-ink-soft")}>
-                    {p.items.map((t) => (
-                      <li key={t.slug}>
-                        <Link href={"/templates/" + t.slug} className="hover:underline">✓ {t.icon} {t.title}</Link>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-auto pt-6">
-                    <BuyButton item={b} price={p.price} tone={best ? "light" : "dark"} label={b.checkoutUrl ? "Buy " + b.name : "Request " + b.name} />
-                  </div>
-                </div>
-              </StaggerItem>
-            );
-          })}
-        </Stagger>
-      </section>
-
       {/* FAQ */}
       <section id="faq" className="relative scroll-mt-24 px-4 py-16 sm:px-6">
         <div className="mx-auto grid max-w-[1160px] gap-10 lg:grid-cols-[380px_1fr]">
@@ -284,45 +200,11 @@ export default function Home() {
             <SectionTitle kicker="FAQ" title={<>Questions? <Highlight>Answers.</Highlight></>} />
             <Doodle src="/illustrations/faq.png" w={900} h={679} className="mt-6 w-full max-w-[360px]" />
           </div>
-          <Stagger as="div" className="space-y-3">
-            {faqs.map((f) => (
-              <StaggerItem as="div" key={f.q}>
-                <details className="group rounded-[18px] bg-white px-5 py-4 shadow-block transition-shadow open:shadow-lift">
-                  <summary className="flex cursor-pointer list-none items-center gap-3 text-[16.5px] font-medium [&::-webkit-details-marker]:hidden">
-                    <span className="flex-1">{f.q}</span>
-                    <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F6E3E7] text-[18px] leading-none transition-transform duration-300 group-open:rotate-45">+</span>
-                  </summary>
-                  <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{f.a}</p>
-                </details>
-              </StaggerItem>
-            ))}
-          </Stagger>
+          <Faq items={launchFaqs} />
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="px-4 pb-16 pt-6 sm:px-6">
-        <Reveal y={40} className="mx-auto max-w-[1160px]">
-          <div className="relative overflow-hidden rounded-[32px] bg-ink px-6 py-14 text-white sm:px-14">
-            <div className="grid items-center gap-8 md:grid-cols-[1.2fr_1fr]">
-              <div>
-                <Image src="/logo-white.png" alt="" width={557} height={240} className="mb-6 h-12 w-auto" />
-                <h2 className="text-[32px] font-bold leading-[1.1] tracking-[-0.02em] sm:text-[44px]">Start with the free weekly planner</h2>
-                <p className="mt-3 max-w-[480px] text-[16.5px] text-white/75">See how a Notion Expert template feels before you spend anything.</p>
-                <div className="mt-7 flex flex-wrap gap-3">
-                  <Link href="/templates/weekly-planner-goals" className="ne-cta inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-[15.5px] font-medium text-ink transition-transform hover:-translate-y-0.5">
-                    Get the free template <span className="ne-cta-arrow" aria-hidden="true">→</span>
-                  </Link>
-                  <Link href="/templates" className="rounded-full px-6 py-3.5 text-[15.5px] font-medium text-white shadow-[0_0_0_1.5px_rgba(255,255,255,0.5)] transition-colors hover:bg-white/10">
-                    Browse all templates
-                  </Link>
-                </div>
-              </div>
-              <Doodle src="/illustrations/climb.png" w={900} h={704} invert className="mx-auto w-full max-w-[400px]" />
-            </div>
-          </div>
-        </Reveal>
-      </section>
+      <SoonCta />
     </>
   );
 }
