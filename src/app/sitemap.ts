@@ -1,23 +1,24 @@
 import type { MetadataRoute } from "next";
+import { collections } from "@/data/launch";
 import { site } from "@/data/site";
-import { templates } from "@/data/templates";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date("2026-12-26");
-  const page = (path: string, priority: number): MetadataRoute.Sitemap[number] => ({
-    url: `${site.url}${path}`,
+  const now = new Date(site.updatedISO);
+  const page = (path: string, priority: number, changeFrequency: "weekly" | "monthly" | "yearly" = "weekly"): MetadataRoute.Sitemap[number] => ({
+    url: site.url + path,
     lastModified: now,
-    changeFrequency: "weekly",
+    changeFrequency,
     priority,
   });
 
   return [
     page("/", 1),
     page("/templates", 0.9),
-    ...templates.map((t) => page(`/templates/${t.slug}`, 0.8)),
-    page("/licensing", 0.4),
-    page("/contact", 0.4),
-    page("/privacy", 0.2),
-    page("/terms", 0.2),
+    page("/notion-templates", 0.9),
+    ...collections.map((c) => page("/notion-templates/" + c.slug, 0.8)),
+    page("/licensing", 0.3, "monthly"),
+    page("/contact", 0.4, "monthly"),
+    page("/privacy", 0.2, "yearly"),
+    page("/terms", 0.2, "yearly"),
   ];
 }
