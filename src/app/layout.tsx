@@ -6,20 +6,37 @@ import { BackToTop, ScrollProgress } from "@/components/Motion";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { site } from "@/data/site";
+import { JsonLd, organizationSchema, websiteSchema } from "@/lib/schema";
 
 const serif = Source_Serif_4({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-serif", display: "swap" });
 
-const title = site.name + " · Notion templates store";
+const title = site.name + " · Notion templates coming soon";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: title, template: "%s · " + site.name },
   description: site.description,
   applicationName: site.name,
-  alternates: { canonical: "/" },
-  openGraph: { type: "website", siteName: site.name, title, description: site.description, url: "/" },
-  twitter: { card: "summary", title, description: site.description },
-  robots: { index: true, follow: true },
+  keywords: [
+    "Notion templates",
+    "Notion template store",
+    "Notion content calendar",
+    "Notion SEO template",
+    "Notion CRM for freelancers",
+    "Notion client portal",
+    "Notion SOP template",
+    "Notion weekly planner",
+    "Notion finance tracker",
+  ],
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  publisher: site.name,
+  category: "productivity",
+  alternates: { canonical: "/", types: { "text/plain": [{ url: "/llms.txt", title: "llms.txt" }] } },
+  openGraph: { type: "website", siteName: site.name, title, description: site.description, url: "/", locale: "en_US" },
+  twitter: { card: "summary_large_image", title, description: site.description },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
+  verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION || undefined, other: process.env.NEXT_PUBLIC_BING_VERIFICATION ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION } : undefined },
 };
 
 export const viewport: Viewport = {
@@ -32,6 +49,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={serif.variable}>
       <body className="font-sans">
+        <JsonLd data={[organizationSchema, websiteSchema]} />
         <a
           href="#content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[120] focus:rounded-md focus:bg-white focus:px-3 focus:py-2 focus:shadow-pop"
