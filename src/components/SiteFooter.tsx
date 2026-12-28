@@ -10,15 +10,15 @@ export function SiteFooter() {
         <div>
           <Image src="/logo.png" alt={site.name} width={557} height={240} className="h-12 w-auto" />
           <p className="mt-3 max-w-[300px] text-[13.5px] leading-relaxed text-ink-soft">
-            Ready-made Notion templates for publishers, freelancers and site builders.
+            Notion templates for publishers, freelancers and site builders. Coming soon.
           </p>
         </div>
-        <nav aria-label="Shop">
-          <p className="mb-2 text-[12px] font-medium uppercase tracking-wide text-ink-muted">Shop</p>
+        <nav aria-label="Templates">
+          <p className="mb-2 text-[12px] font-medium uppercase tracking-wide text-ink-muted">Templates</p>
           <ul className="space-y-1.5">
-            <li><Link className={col} href="/templates">All templates</Link></li>
-            <li><Link className={col} href="/#featured">Featured</Link></li>
-            <li><Link className={col} href="/#bundles">Bundle deals</Link></li>
+            <li><Link className={col} href="/templates">Templates (coming soon)</Link></li>
+            <li><Link className={col} href="/notion-templates">Template collections</Link></li>
+            <li><Link className={col} href="/#launch">What's coming</Link></li>
             <li><Link className={col} href="/#faq">FAQ</Link></li>
           </ul>
         </nav>
