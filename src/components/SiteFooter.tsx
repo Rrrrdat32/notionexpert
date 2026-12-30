@@ -40,6 +40,7 @@ export function SiteFooter() {
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-[1240px] flex-wrap gap-x-4 gap-y-1 px-4 py-4 text-[12.5px] text-ink-muted sm:px-6">
           <span>© 2026 {site.name}</span>
+          <a href="mailto:deals@ofaba.com" className="underline decoration-ink-faint underline-offset-2 hover:text-ink">deals@ofaba.com</a>
           <span>
             Systems proven in real workflows at{" "}
             <a href={site.parent.url} target="_blank" rel="noopener noreferrer" className="underline decoration-ink-faint underline-offset-2 hover:text-ink">
