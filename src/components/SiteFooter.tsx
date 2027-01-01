@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/data/site";
+import { CurrentYear } from "./CurrentYear";
 
 export function SiteFooter() {
   const col = "text-[13.5px] text-ink-soft hover:text-ink";
@@ -39,7 +40,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-[1240px] flex-wrap gap-x-4 gap-y-1 px-4 py-4 text-[12.5px] text-ink-muted sm:px-6">
-          <span>© 2027 {site.name}</span>
+          <span>© <CurrentYear /> {site.name}</span>
           <a href="mailto:deals@ofaba.com" className="underline decoration-ink-faint underline-offset-2 hover:text-ink">deals@ofaba.com</a>
           <span>
             Systems proven in real workflows at{" "}
